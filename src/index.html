@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Do Not Slouch!</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      text-align: center;
+      background-color: #EEBEE8;
+    }
+    h1 {
+      font-size: 1.5rem;
+      margin: 1rem 0 0.5rem;
+    }
+    img {
+      max-width: 80%;
+      height: auto;
+    }
+    #sliderLabel {
+      margin-top: 1rem;
+    }
+    input[type=range] {
+      width: 80%;
+    }
+    button {
+      margin: 1rem 0.5rem;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 8px;
+      background-color: #FEFDF4;
+      cursor: pointer;
+    }
+    #imgStack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  margin-top: 20px;
+}
+
+#titleImg {
+  width: 326px;
+  height: 326px;
+  object-fit: contain;
+  margin-bottom: 0px;
+}
+
+#mascotImg {
+  width: 239px;
+  height: 239px;
+  object-fit: contain;
+}
+@keyframes wiggle {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+  75% { transform: rotate(-5deg); }
+  100% { transform: rotate(0deg); }
+}
+
+#mascot:hover {
+  animation: wiggle 0.4s ease-in-out;
+}
+
+#sliderWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -20px;
+  margin-bottom: 10px;
+}
+
+#intervalLabel {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+/* SLIDER STYLE */
+#intervalSlider {
+  -webkit-appearance: none;
+  width: 80%;
+  height: 16px;
+  border-radius: 10px;
+  background: #000;
+  outline: none;
+  margin-bottom: 10px;
+}
+
+/* Thumb style */
+#intervalSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  background: #FEFDF4;
+  border-radius: 12px;
+  cursor: pointer;
+  border: 2px solid black;
+  transition: background 0.2s ease;
+}
+
+#intervalSlider::-webkit-slider-thumb:hover {
+  background: #FEFDF4;
+}
+
+/* Firefox fallback */
+#intervalSlider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  background: #FEFDF4;
+  border-radius: 12px;
+  border: 2px solid black;
+  cursor: pointer;
+}
+
+#buttonGroup {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0px;
+  margin-top: -12px;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 1rem;
+  border-radius: 12px;
+  border: none;
+  background-color: #FEFDF4;
+  box-shadow: 0 0 0 2px black;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #FEFDF4;
+}
+
+#confirmationMsg {
+  text-align: center;
+  margin-bottom: 10px;
+  margin-top: -5px;
+  font-size: 0.9rem;
+  color: #000;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+  </style>
+</head>
+<body>
+    <div id="imgStack">
+        <img src="../assets/CROPPED-DO-NOT-SLOUCH-TITLE.png" alt="Title">
+        <img src="../assets/MASCOT.png" alt="Mascot" id="mascot">
+      </div>
+  <div id="sliderWrapper">
+    <p id="intervalLabel">remind me every: <span id="intervalValue">15</span> min</p>
+    <input type="range" id="intervalSlider" min="1" max="60" value="15" />
+  </div>  
+  <div id="buttonGroup">
+    <button id="okBtn">Ok</button>
+    <button id="resetBtn">Reset</button>
+  </div>  
+  <div id="confirmationMsg"></div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "do-not-slouch",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-packager . 'Do Not Slouch' --platform=darwin --arch=x64 --icon=assets/MyIcon.icns --overwrite"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "electron": "^36.2.1",
+    "electron-packager": "^17.1.2"
+  }
+}
